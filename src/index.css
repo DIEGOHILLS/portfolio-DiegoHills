@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 218 47% 5%;
+    --foreground: 210 40% 98%;
+
+    /* Card System */
+    --card: 220 45% 8%;
+    --card-foreground: 210 40% 98%;
+
+    /* Popover */
+    --popover: 220 45% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Brand Colors */
+    --primary: 220 70% 55%;
+    --primary-glow: 220 85% 65%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Electric Accent - Darker Purple */
+    --accent: 280 85% 55%;
+    --accent-glow: 280 90% 65%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Secondary System */
+    --secondary: 220 45% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted Elements */
+    --muted: 220 45% 10%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders & Inputs */
+    --border: 220 45% 15%;
+    --input: 220 45% 12%;
+    --ring: 220 70% 55%;
+
+    /* Design Tokens */
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(220 50% 8%));
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    --shadow-accent-glow: 0 0 30px hsl(var(--accent-glow) / 0.4);
+    --shadow-card: 0 8px 32px hsl(220 45% 2% / 0.6);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Same as light mode - we're going with a dark-first design */
+    --background: 218 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 220 45% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 45% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 220 70% 55%;
+    --primary-glow: 220 85% 65%;
+    --primary-foreground: 210 40% 98%;
+    --accent: 280 90% 70%;
+    --accent-glow: 280 100% 80%;
+    --accent-foreground: 210 40% 98%;
+    --secondary: 220 45% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 45% 10%;
+    --muted-foreground: 215 20% 65%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 45% 15%;
+    --input: 220 45% 12%;
+    --ring: 220 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+}
+
+@layer components {
+  /* Glow Effects */
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .accent-glow {
+    box-shadow: var(--shadow-accent-glow);
+  }
+  
+  /* Glass Effect */
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  /* Hero Text Gradient */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .accent-gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
